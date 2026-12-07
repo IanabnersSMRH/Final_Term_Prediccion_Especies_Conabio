@@ -93,3 +93,13 @@ git status
 grep -rnE "AKIA|ASIA|aws_secret_access_key|postgresql://" app/ dashboard/ etl/ ml/ || echo "Sin credenciales expuestas en código"
 
 Si git status no muestra .env, venv/ ni archivos .pem, ya puedes hacer git add ., git commit -m "chore: agregar archivos base de repositorio y documentacion" y git push.
+
+```bash
+pkill -f "uvicorn app.main:app"
+
+uvicorn app.main:app --host 0.0.0.0 --port 8000
+
+streamlit run dashboard/app_streamlit.py --server.address 0.0.0.0 --server.port 8501
+
+python -m etl.conabio_s3_etl--csv data/raw/"Tu CSV saacado de CONABIO MX"
+
