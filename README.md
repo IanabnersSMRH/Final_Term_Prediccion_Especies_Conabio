@@ -97,6 +97,7 @@ Si git status no muestra .env, venv/ ni archivos .pem, ya puedes hacer git add .
 # Otros comandos
 
 ```bash
+
 pkill -f "uvicorn app.main:app"
 
 uvicorn app.main:app --host 0.0.0.0 --port 8000
@@ -105,3 +106,9 @@ streamlit run dashboard/app_streamlit.py --server.address 0.0.0.0 --server.port 
 
 python -m etl.conabio_s3_etl--csv data/raw/"Tu CSV saacado de CONABIO MX"
 
+
+#Cuando se acaba el tiempo en AWS 
+sudo sed -i 's|http://[0-9.]*:8000|http://<NUEVA_IP>:8000|g' /etc/systemd/system/especies-dashboard.service
+sudo systemctl daemon-reload
+sudo systemctl restart especies-api especies-dashboard
+sudo systemctl is-active especies-api especies-dashboard
