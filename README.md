@@ -94,6 +94,8 @@ grep -rnE "AKIA|ASIA|aws_secret_access_key|postgresql://" app/ dashboard/ etl/ m
 
 Si git status no muestra .env, venv/ ni archivos .pem, ya puedes hacer git add ., git commit -m "chore: agregar archivos base de repositorio y documentacion" y git push.
 
+# Otros comandos
+
 ```bash
 pkill -f "uvicorn app.main:app"
 
