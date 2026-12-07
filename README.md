@@ -47,6 +47,7 @@ PrediccionEspeciesConabio/
 ├── .gitignore
 ├── requirements.txt
 └── README.md
+```
 
 # Funcionalidades Principales
 
